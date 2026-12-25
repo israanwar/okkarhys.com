@@ -49,12 +49,6 @@ export function ServiceDetailPage() {
   if (!s || s.status !== "active") return <Navigate to="/services" replace />;
 
   const Icon = ICON_MAP[s.icon] || Sparkles;
-  const waMsg = encodeURIComponent(
-    lang === "id"
-      ? `Halo, saya tertarik dengan ${s.name} di okkarhys.com. Mohon kirimkan informasi lebih lanjut.`
-      : `Hi, I'm interested in ${s.name} at okkarhys.com. Please share more information.`
-  );
-  const waLink = `${settings.whatsapp_url}?text=${waMsg}`;
   const backTo = parentCategory ? `/services/${parentCategory.slug}` : "/services";
   const backLabel = parentCategory ? parentCategory.name : t("services_all");
 
@@ -142,9 +136,9 @@ export function ServiceDetailPage() {
             <div className="okr__cta" style={{ margin: "40px 0 0" }}>
               <h3>{t("services_cta_title")}</h3>
               <p>{t("services_cta_body")}</p>
-              <a className="okr__btn okr__btn--primary" href={waLink} target="_blank" rel="noreferrer">
+              <Link className="okr__btn okr__btn--primary" to="/contact">
                 <MessageCircle size={17} /> {t("services_cta_button")}
-              </a>
+              </Link>
             </div>
           </div>
         </section>

@@ -56,8 +56,8 @@ function ensureSeed() {
     site_name: "okkarhys",
     tagline: "Design, code & strategy at the speed of AI",
     description: "Building smarter digital systems for stronger visibility, efficient operations, and sustainable business growth.",
-    whatsapp_number: "082189594190",
-    whatsapp_url: "https://wa.me/6282189594190",
+    whatsapp_number: "",
+    whatsapp_url: "",
     email: "admin@okkarhys.com",
     social_linkedin: "https://www.linkedin.com/in/israanwarr/",
     social_github: "https://github.com/israanwar/",
@@ -67,8 +67,8 @@ function ensureSeed() {
     seo_default_description: "Okkarhys is a digital consulting studio in Indonesia helping personal brands and businesses grow through web development, SEO, AI-driven workflows, and content strategy built for measurable results.",
     ...DEFAULT_QRIS_SETTINGS,
     admin_email: "admin@okkarhys.com",
-    admin_whatsapp: "082189594190",
-    admin_whatsapp_url: "https://wa.me/6282189594190",
+    admin_whatsapp: "",
+    admin_whatsapp_url: "",
     updated_at: now(),
   };
   if (!read(KEYS.settings)) {
@@ -77,16 +77,8 @@ function ensureSeed() {
     // Migrasi: update kontak admin & clean broken qris_image path lama
     const s = read(KEYS.settings);
     const migrated = { ...s };
-    if (!s.admin_whatsapp || s.admin_whatsapp === "+6281200000000") {
-      migrated.admin_whatsapp = DEFAULT_SETTINGS.admin_whatsapp;
-      migrated.admin_whatsapp_url = DEFAULT_SETTINGS.admin_whatsapp_url;
-    }
     if (!s.admin_email || s.admin_email === "hello@okkarhys.com") {
       migrated.admin_email = DEFAULT_SETTINGS.admin_email;
-    }
-    if (!s.whatsapp_number || s.whatsapp_number === "+6281200000000") {
-      migrated.whatsapp_number = DEFAULT_SETTINGS.whatsapp_number;
-      migrated.whatsapp_url = DEFAULT_SETTINGS.whatsapp_url;
     }
     if (!s.email || s.email === "hello@okkarhys.com") {
       migrated.email = DEFAULT_SETTINGS.email;
@@ -130,6 +122,24 @@ function ensureSeed() {
     migrated.updated_at = now();
     write(KEYS.settings, migrated);
     localStorage.setItem("okr:migrated:settings:v6", "1");
+  }
+  if (localStorage.getItem("okr:migrated:settings:no-phone:v1") !== "1") {
+    // Nomor telepon tidak lagi dipublikasikan: kosongkan yang sudah tersimpan di browser.
+    write(KEYS.settings, {
+      ...read(KEYS.settings),
+      whatsapp_number: "",
+      whatsapp_url: "",
+      admin_whatsapp: "",
+      admin_whatsapp_url: "",
+      updated_at: now(),
+    });
+    const pages = read(KEYS.pages);
+    if (pages) {
+      write(KEYS.pages, JSON.parse(JSON.stringify(pages)
+        .replaceAll("reach us by email.", "reach us by email.")
+        .replaceAll("via the email listed", "via the email listed")));
+    }
+    localStorage.setItem("okr:migrated:settings:no-phone:v1", "1");
   }
   const HOMEPAGE_DEFAULT = {
     hero: {
@@ -2153,7 +2163,7 @@ const PAGES_SEED = {
   contact: {
     hero_kicker: "// CONTACT",
     hero_title: "Let's talk.",
-    hero_subtitle: "Have a project, question, or collaboration in mind? Send a message via the form below or reach us on WhatsApp / email.",
+    hero_subtitle: "Have a project, question, or collaboration in mind? Send a message via the form below or reach us by email.",
     address: "Indonesia (remote-first, working with clients worldwide)",
     hours: "Monday–Friday, 09:00–18:00 WIB",
     response_time: "We reply within 24 hours on business days.",
@@ -2196,7 +2206,7 @@ You have the right to:
 - Request corrections or deletion.
 - Withdraw consent for data usage at any time.
 
-For such requests, contact us via the email or WhatsApp listed on the contact page.
+For such requests, contact us via the email listed on the contact page.
 
 **6. Policy Changes**
 

@@ -133,7 +133,6 @@ function injectJsonLd(html, schemas) {
 // -----------------------------------------------------------------------
 
 const REAL_SOCIAL = {
-  whatsapp_url: "https://wa.me/6282189594190",
   email: "admin@okkarhys.com",
   linkedin: "https://www.linkedin.com/in/israanwarr/",
   github: "https://github.com/israanwar/",
@@ -167,7 +166,6 @@ function renderFooterHtml() {
     </nav>
     <p>
       <a href="mailto:${xmlEsc(REAL_SOCIAL.email)}">${xmlEsc(REAL_SOCIAL.email)}</a>
-      <a href="${xmlEsc(REAL_SOCIAL.whatsapp_url)}" rel="noreferrer">WhatsApp</a>
       <a href="${xmlEsc(REAL_SOCIAL.instagram)}" rel="noreferrer">Instagram</a>
       <a href="${xmlEsc(REAL_SOCIAL.linkedin)}" rel="noreferrer">LinkedIn</a>
       <a href="${xmlEsc(REAL_SOCIAL.github)}" rel="noreferrer">GitHub</a>
